@@ -1,0 +1,4 @@
+[flaka8]
+max-line-length = 88
+exclude = .git, __pycache__, .env, migrations, venv, __init__,
+ignore = E501, F405
