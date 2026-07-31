@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Marcas
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Delete uma Marca</h3>
+    <div class="card">
+        <div class="card-body">
+            <p class="card-text">
+                Tem certeza que deseja deletar a Marca <strong>{{brand.name}}?</strong>
+            </p>
+            <form method="post">
+                {% csrf_token %}
+                <button class="btn btn-danger mt-3" type="submit">Deletar</button>
+            </form>
+        </div>
+    </div>
+    <a href="{% url "brands:brand_list" %}" class="btn btn-secondary mt-3">
+        Retornar à lista de Marcas
+    </a>
+</div>
+
+{% endblock content %}

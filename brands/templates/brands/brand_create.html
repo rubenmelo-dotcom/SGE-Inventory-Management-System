@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Marcas
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Cadastrar Marca</h3>
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="{% url "brands:brand_create" %}" class="form">
+                {% csrf_token %}
+                {{form.as_p}}
+                <button class="btn btn-primary" type="submit">Salvar Marca</button>
+            </form>
+        </div>
+    </div>
+    <a href="{% url "brands:brand_list" %}" class="btn btn-secondary mt-3">
+        Cancelar e retornar à lista de Marcas
+    </a>
+</div>
+
+{% endblock content %}

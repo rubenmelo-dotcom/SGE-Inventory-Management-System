@@ -1,0 +1,11 @@
+from django.contrib import admin
+from categories.models import Category
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    model = Category
+    list_display = 'id', 'name', 'created_at', 'updated_at',
+
+    def __str__(self):
+        return self.name
