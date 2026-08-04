@@ -9,7 +9,7 @@ class Outflow(models.Model):
         related_name='outflows'
     )
     quantity = models.IntegerField()
-    deescription = models.TextField(null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -18,4 +18,3 @@ class Outflow(models.Model):
 
     def __str__(self):
         return str(self.product)
-

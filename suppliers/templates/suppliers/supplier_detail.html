@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Fornecedores
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Fornecedor</h3>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">
+                {{supplier.name}}
+            </h3>
+            <p class="card-text">
+                {{supplier.description}}
+            </p>
+        </div>
+    </div>
+    <a href="{% url "suppliers:supplier_list" %}" class="btn btn-secondary mt-3">
+        Retornar à lista de Fornecedores
+    </a>
+</div>
+
+{% endblock content %}

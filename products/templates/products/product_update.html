@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Produtos
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Editar Produto</h3>
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="{% url "products:product_update" product.pk %}" class="form">
+                {% csrf_token %}
+                {{form.as_p}}
+                <button class="btn btn-primary" type="submit">Salvar Alterações</button>
+            </form>
+        </div>
+    </div>
+    <a href="{% url "products:product_list" %}" class="btn btn-secondary mt-3">
+        Cancelar e retornar à lista de Produtos
+    </a>
+</div>
+
+{% endblock content %}

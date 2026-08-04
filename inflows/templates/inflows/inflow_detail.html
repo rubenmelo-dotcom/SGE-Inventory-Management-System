@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Entradas
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes da Entrada</h3>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">
+                {{brand.product}}
+            </h3>
+            <p class="card-text">
+                {{inflow.supplier}}
+            </p>
+            <p class="card-text">
+                {{brand.quantity}}
+            </p>
+            <p class="card-text">
+                {{brand.description}}
+            </p>
+        </div>
+    </div>
+    <a href="{% url "inflows:inflow_list" %}" class="btn btn-secondary mt-3">
+        Retornar à lista de Entradas
+    </a>
+</div>
+
+{% endblock content %}

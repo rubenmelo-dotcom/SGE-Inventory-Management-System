@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Produtos
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes do Produto</h3>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">
+                Nome: {{product.title}}
+            </h3>
+            <p class="card-text">
+                Categoria: {{product.category.name}}
+            </p>
+            <p class="card-text">
+                Marca: {{product.brand.name}}
+            </p>
+            <p class="card-text">
+                Descrição: {{product.description}}
+            </p>
+            <p class="card-text">
+                Número de Série: {{product.serie_number}}
+            </p>
+            <p class="card-text">
+                Preço de Custo: R$ {{product.cost_price}}
+            </p>
+            <p class="card-text">
+                Preço Final: R$ {{product.selling_price}}
+            </p>
+            <p class="card-text">
+                Quantidade: {{product.quantity}}
+            </p>
+        </div>
+    </div>
+    <a href="{% url "products:product_list" %}" class="btn btn-secondary mt-3">
+        Retornar à lista de Produtos
+    </a>
+</div>
+
+{% endblock content %}

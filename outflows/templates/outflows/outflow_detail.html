@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Saídas
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Detalhes da Saída</h3>
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">
+                {{outflow.product}}
+            </h3>
+            <p class="card-text">
+                {{outflow.quantity}}
+            </p>
+            <p class="card-text">
+                {{outflow.description}}
+            </p>
+        </div>
+    </div>
+    <a href="{% url "outflows:outflow_list" %}" class="btn btn-secondary mt-3">
+        Retornar à lista de Saídas
+    </a>
+</div>
+
+{% endblock content %}

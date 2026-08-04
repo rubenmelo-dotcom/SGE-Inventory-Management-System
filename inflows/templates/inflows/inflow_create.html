@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Entradas
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Cadastrar Entrada</h3>
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="{% url "inflows:inflow_create" %}" class="form">
+                {% csrf_token %}
+                {{form.as_p}}
+                <button class="btn btn-primary" type="submit">Registrar Entrada</button>
+            </form>
+        </div>
+    </div>
+    <a href="{% url "inflows:inflow_list" %}" class="btn btn-secondary mt-3">
+        Cancelar e retornar à lista de Entradas
+    </a>
+</div>
+
+{% endblock content %}

@@ -23,7 +23,7 @@ class BrandListView(ListView):
 class BrandCreateView(CreateView):
     model = Brand
     template_name = 'brands/brand_create.html'
-    context_object_name = 'brands'
+    context_object_name = 'brand'
     form_class = BrandForm
     success_url = reverse_lazy('brands:brand_list')
 

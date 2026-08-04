@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}
+    SGE - Fornecedores
+{% endblock title %}
+
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="display-6">Cadastrar Fornecedor</h3>
+    <div class="card">
+        <div class="card-body">
+            <form method="post" action="{% url "suppliers:supplier_create" %}" class="form">
+                {% csrf_token %}
+                {{form.as_p}}
+                <button class="btn btn-primary" type="submit">Salvar Fornecedor</button>
+            </form>
+        </div>
+    </div>
+    <a href="{% url "suppliers:supplier_list" %}" class="btn btn-secondary mt-3">
+        Cancelar e retornar à lista de Fornecedores
+    </a>
+</div>
+
+{% endblock content %}
