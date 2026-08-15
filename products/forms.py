@@ -5,13 +5,13 @@ from django import forms
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = 'title', 'category', 'brand', 'description', 'serie_number',\
-                'cost_price', 'selling_price', 'quantity'
+        fields = 'title', 'category', 'brand', 'description', 'serie_number', \
+            'cost_price', 'selling_price', 'quantity'
         widgets = {
             'title': forms.TextInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
             'category': forms.Select(
                 {
@@ -32,22 +32,22 @@ class ProductForm(forms.ModelForm):
             'serie_number': forms.TextInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
             'cost_price': forms.NumberInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
             'selling_price': forms.NumberInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
             'quantity': forms.NumberInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
         }
         labels = {

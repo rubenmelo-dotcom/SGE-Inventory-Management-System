@@ -1,0 +1,10 @@
+-r requirements.txt
+
+django-stubs==6.1.0
+django-stubs-ext==6.1.0
+djangorestframework-stubs==3.18.0
+flake8==7.3.0
+mccabe==0.7.0
+pycodestyle==2.14.0
+pyflakes==3.4.0
+types-PyYAML==6.0.12.20260815

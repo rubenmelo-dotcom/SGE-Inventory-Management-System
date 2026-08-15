@@ -6,6 +6,12 @@
 
 {% block content %}
 
+{% if perms.outflows.view_outflow %}
+    {% include "components/_sales_metrics.html" %}
+{% endif %}
+
+<div class="mb-4"></div>
+
 <div class="row mb-3">
     <div class="col-md-6">
         <form method="get" action="{% url "outflows:outflow_list" %}">
@@ -17,11 +23,14 @@
             </div>
         </form> 
     </div>
-    <div class="col-md-6">
-        <a href="{% url "outflows:outflow_create" %}" class="btn btn-success float-end">
-            <i class="bi bi-plus">Nova Saída</i>
-        </a>
-    </div>       
+
+    {% if perms.outflows.add_outflow %}
+        <div class="col-md-6">
+            <a href="{% url "outflows:outflow_create" %}" class="btn btn-success float-end">
+                <i class="bi bi-plus">Nova Saída</i>
+            </a>
+        </div>   
+    {% endif %}    
 </div>
 
     <div class="table-responsive">
@@ -43,9 +52,11 @@
                     <td>{{outflow.quantity}}</td>
                     <td>{{outflow.created_at|date:"d/m/Y h:m:s"}}</td>
                     <td>
-                        <a href="{% url "outflows:outflow_detail" outflow.pk %}" class="btn btn-info btn-sm">
-                            <i class="bi bi-eye"></i>
-                        </a>
+                        {% if perms.outflows.view_outflow %}
+                            <a href="{% url "outflows:outflow_detail" outflow.pk %}" class="btn btn-info btn-sm">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        {% endif %}
                     </td>
                 </tr>
             {% endfor %}

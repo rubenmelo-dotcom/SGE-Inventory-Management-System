@@ -10,11 +10,11 @@ class CategoryForm(forms.ModelForm):
             'name': forms.TextInput(
                 {
                     'class': 'form-control',
-                    }
+                }
             ),
             'description': forms.Textarea(
                 {
-                    'class': 'form-control', 
+                    'class': 'form-control',
                     'rows': 3,
                 }
             ),
