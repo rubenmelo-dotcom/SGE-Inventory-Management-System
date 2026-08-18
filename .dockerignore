@@ -1,0 +1,37 @@
+# Git e controle de versão
+.git
+.gitignore
+
+# Ambiente virtual Python
+.venv/
+venv/
+ENV/
+env/
+
+# Cache e arquivos compilados do Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.manifest
+*.pot
+
+# Banco de dados de desenvolvimento local
+*.sqlite3
+*.db
+
+# Configurações locais e segredos
+.env
+local_settings.py
+
+# Arquivos de IDE e sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Arquivos de log e testes
+*.log
+htmlcov/
+.pytest_cache/
+staticfiles/
+media/
